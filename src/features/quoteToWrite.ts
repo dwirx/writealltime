@@ -182,25 +182,63 @@ class QuoteModal extends Modal {
 		contentEl.empty();
 		contentEl.addClass('quote-modal');
 
-		// Title
-		contentEl.createEl('h2', {
-			text: '✨ Inspirasi Hari Ini',
+		// Title with icon
+		const titleContainer = contentEl.createEl('div', {
+			cls: 'quote-modal-header'
+		});
+
+		titleContainer.createEl('h2', {
+			text: '✨ Inspirasi dari Tokoh Terkenal',
 			cls: 'quote-modal-title'
 		});
 
-		// Quote
+		// Quote content
 		const quoteContainer = contentEl.createEl('div', {
 			cls: 'quote-container'
 		});
 
+		// Quote mark decoration
+		const quoteMarkTop = quoteContainer.createEl('div', {
+			cls: 'quote-mark quote-mark-top'
+		});
+		quoteMarkTop.createEl('span', { text: '❝' });
+
+		// Quote text
 		quoteContainer.createEl('blockquote', {
 			text: this.quote.text,
 			cls: 'quote-text'
 		});
 
-		quoteContainer.createEl('p', {
-			text: `— ${this.quote.author}`,
-			cls: 'quote-author'
+		// Quote mark bottom decoration
+		const quoteMarkBottom = quoteContainer.createEl('div', {
+			cls: 'quote-mark quote-mark-bottom'
+		});
+		quoteMarkBottom.createEl('span', { text: '❞' });
+
+		// Author section with emphasis
+		const authorContainer = contentEl.createEl('div', {
+			cls: 'quote-author-container'
+		});
+
+		authorContainer.createEl('div', {
+			cls: 'quote-author-label',
+			text: '—'
+		});
+
+		authorContainer.createEl('div', {
+			text: this.quote.author,
+			cls: 'quote-author-name'
+		});
+
+		// Divider
+		contentEl.createEl('div', {
+			cls: 'quote-divider'
+		});
+
+		// Description
+		contentEl.createEl('p', {
+			text: '💡 Quote ini bisa menjadi inspirasi untuk refleksi menulis Anda hari ini',
+			cls: 'quote-description'
 		});
 
 		// Buttons
@@ -210,7 +248,7 @@ class QuoteModal extends Modal {
 
 		const reflectButton = buttonContainer.createEl('button', {
 			text: '📝 Tulis Refleksi Saya',
-			cls: 'mod-cta'
+			cls: 'mod-cta quote-reflect-button'
 		});
 
 		reflectButton.addEventListener('click', () => {
@@ -218,11 +256,12 @@ class QuoteModal extends Modal {
 			this.close();
 		});
 
-		const closeButton = buttonContainer.createEl('button', {
-			text: 'Nanti Saja'
+		const laterButton = buttonContainer.createEl('button', {
+			text: '⏰ Nanti Saja',
+			cls: 'quote-later-button'
 		});
 
-		closeButton.addEventListener('click', () => {
+		laterButton.addEventListener('click', () => {
 			this.close();
 		});
 	}

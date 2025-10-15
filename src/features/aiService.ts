@@ -334,17 +334,39 @@ export class AIService {
 	}
 
 	/**
-	 * Generate inspirational writing quote
+	 * Generate inspirational writing quote from famous person
 	 */
 	async generateQuote(): Promise<AIResponse> {
+		const categoryMap = {
+			'writers': 'penulis terkenal seperti Stephen King, J.K. Rowling, Ernest Hemingway, Virginia Woolf, Pramoedya Ananta Toer, Tere Liye',
+			'philosophers': 'filsuf terkenal seperti Socrates, Plato, Friedrich Nietzsche, Confucius, Lao Tzu, Albert Camus',
+			'leaders': 'pemimpin dunia seperti Nelson Mandela, Winston Churchill, Mahatma Gandhi, Abraham Lincoln, Soekarno',
+			'artists': 'seniman dan kreator seperti Pablo Picasso, Leonardo da Vinci, Vincent van Gogh, Frida Kahlo, Maya Angelou',
+			'scientists': 'ilmuwan terkenal seperti Albert Einstein, Marie Curie, Carl Sagan, Stephen Hawking, Richard Feynman',
+			'mixed': 'tokoh terkenal dari berbagai bidang (penulis, filsuf, pemimpin, seniman, atau ilmuwan)'
+		};
+
+		const category = this.settings.aiQuoteCategory || 'writers';
+		const categoryDescription = categoryMap[category];
+
 		const messages: AIMessage[] = [
 			{
 				role: 'system',
-				content: 'Kamu adalah motivator dan penulis inspiratif. Buat quote motivasi tentang menulis dalam bahasa Indonesia atau Inggris yang bermakna dan memotivasi. Format: "Quote" - Author'
+				content: `Kamu adalah kurator quote inspiratif. Buatkan quote motivasi tentang menulis, kreativitas, atau proses kreatif dari ${categoryDescription}. 
+
+PENTING:
+1. Quote harus benar-benar dari tokoh yang disebutkan (bisa quote asli atau parafrasa yang sesuai dengan filosofi mereka)
+2. Quote harus dalam bahasa Indonesia atau Inggris (pilih yang paling cocok)
+3. Quote harus bermakna, mendalam, dan menginspirasi tentang menulis atau kreativitas
+4. Format HARUS PERSIS: "Isi quote di sini" - Nama Lengkap Tokoh
+
+Contoh format yang BENAR:
+"Tulislah dengan jujur, maka kamu akan menulis dengan baik." - Ernest Hemingway
+"Imajinasi lebih penting daripada pengetahuan." - Albert Einstein`
 			},
 			{
 				role: 'user',
-				content: 'Buatkan satu quote inspiratif tentang menulis yang bermakna.'
+				content: 'Buatkan satu quote inspiratif tentang menulis atau kreativitas dari tokoh terkenal. Pastikan formatnya: "Quote" - Nama Tokoh'
 			}
 		];
 

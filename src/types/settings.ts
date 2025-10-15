@@ -45,6 +45,7 @@ export interface WriteAllTimeSettings {
 	aiShowInRibbon: boolean;
 	aiGeneratePrompts: boolean; // Use AI for morning prompts
 	aiGenerateQuotes: boolean; // Use AI for quotes
+	aiQuoteCategory: 'writers' | 'philosophers' | 'leaders' | 'artists' | 'scientists' | 'mixed'; // Category of famous person for quotes
 }
 
 export const DEFAULT_SETTINGS: WriteAllTimeSettings = {
@@ -94,5 +95,6 @@ export const DEFAULT_SETTINGS: WriteAllTimeSettings = {
 	aiStreamEnabled: true,
 	aiShowInRibbon: true,
 	aiGeneratePrompts: false,
-	aiGenerateQuotes: false
+	aiGenerateQuotes: false,
+	aiQuoteCategory: 'writers'
 };

@@ -450,13 +450,34 @@ export class WriteAllTimeSettingTab extends PluginSettingTab {
 
 		new Setting(containerEl)
 			.setName('AI-Generated Quotes')
-			.setDesc('Gunakan AI untuk generate quote inspirasional')
+			.setDesc('Gunakan AI untuk generate quote inspirasional dari tokoh terkenal')
 			.addToggle(toggle => toggle
 				.setValue(this.plugin.settings.aiGenerateQuotes)
 				.onChange(async (value) => {
 					this.plugin.settings.aiGenerateQuotes = value;
 					await this.plugin.saveSettings();
+					// Refresh display to show/hide category dropdown
+					this.display();
 				}));
+
+		// Quote Category Setting (only show if AI quotes enabled)
+		if (this.plugin.settings.aiGenerateQuotes) {
+			new Setting(containerEl)
+				.setName('Quote Category')
+				.setDesc('Pilih kategori tokoh terkenal untuk generate quote')
+				.addDropdown(dropdown => dropdown
+					.addOption('writers', '✍️ Penulis (Stephen King, J.K. Rowling, dll)')
+					.addOption('philosophers', '🧠 Filsuf (Socrates, Nietzsche, dll)')
+					.addOption('leaders', '👑 Pemimpin (Mandela, Churchill, Soekarno, dll)')
+					.addOption('artists', '🎨 Seniman (Picasso, Van Gogh, dll)')
+					.addOption('scientists', '🔬 Ilmuwan (Einstein, Curie, dll)')
+					.addOption('mixed', '🌟 Campur (Random dari semua kategori)')
+					.setValue(this.plugin.settings.aiQuoteCategory)
+					.onChange(async (value: 'writers' | 'philosophers' | 'leaders' | 'artists' | 'scientists' | 'mixed') => {
+						this.plugin.settings.aiQuoteCategory = value;
+						await this.plugin.saveSettings();
+					}));
+		}
 
 		new Setting(containerEl)
 			.setName('Test Connection')
