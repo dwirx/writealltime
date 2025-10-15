@@ -1,0 +1,10 @@
+{
+	"id": "write-all-time",
+	"name": "Write All Time",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Bangun kebiasaan menulis dengan streak tracker, daily goals, morning prompts, inspirational quotes, dan writing garden gamification.",
+	"author": "Hendra",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}
